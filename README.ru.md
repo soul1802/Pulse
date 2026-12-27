@@ -1,9 +1,18 @@
-# Pulse
+![Pulse](docs/pulse.png)
+
+<div align="center">
 
 [English](README.md) · **Русский**
 
+[![Версия](https://img.shields.io/github/v/release/soul1802/Pulse?color=60d8b0&label=Pulse)](https://github.com/soul1802/Pulse/releases/latest)
 [![Сборка Windows](https://github.com/soul1802/Pulse/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/soul1802/Pulse/actions/workflows/build.yml)
-[**Скачать Pulse.exe**](https://github.com/soul1802/Pulse/releases/latest/download/Pulse.exe) · [Сумма SHA-256](https://github.com/soul1802/Pulse/releases/latest/download/SHA256SUMS.txt) · [Описание релиза](https://github.com/soul1802/Pulse/releases/latest)
+[![Загрузки](https://img.shields.io/github/downloads/soul1802/Pulse/total?color=60d8b0)](https://github.com/soul1802/Pulse/releases)
+![Windows x64](https://img.shields.io/badge/Windows-x64-418bca)
+![Rust и egui](https://img.shields.io/badge/Rust-egui-e18d60)
+
+**[Скачать Pulse.exe](https://github.com/soul1802/Pulse/releases/latest/download/Pulse.exe)** · [SHA-256](https://github.com/soul1802/Pulse/releases/latest/download/SHA256SUMS.txt) · [Описание релиза](https://github.com/soul1802/Pulse/releases/latest)
+
+</div>
 
 Pulse показывает нагрузку на компьютер, температуру компонентов, активные процессы и состояние служб Windows. Приложение написано на Rust с интерфейсом egui. Установка не нужна.
 

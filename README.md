@@ -1,9 +1,18 @@
-# Pulse
+![Pulse](docs/pulse.png)
+
+<div align="center">
 
 **English** · [Русский](README.ru.md)
 
+[![Release](https://img.shields.io/github/v/release/soul1802/Pulse?color=60d8b0&label=Pulse)](https://github.com/soul1802/Pulse/releases/latest)
 [![Windows build](https://github.com/soul1802/Pulse/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/soul1802/Pulse/actions/workflows/build.yml)
-[**Download Pulse.exe**](https://github.com/soul1802/Pulse/releases/latest/download/Pulse.exe) · [SHA-256](https://github.com/soul1802/Pulse/releases/latest/download/SHA256SUMS.txt) · [Release notes](https://github.com/soul1802/Pulse/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/soul1802/Pulse/total?color=60d8b0)](https://github.com/soul1802/Pulse/releases)
+![Windows x64](https://img.shields.io/badge/Windows-x64-418bca)
+![Rust and egui](https://img.shields.io/badge/Rust-egui-e18d60)
+
+**[Download Pulse.exe](https://github.com/soul1802/Pulse/releases/latest/download/Pulse.exe)** · [SHA-256](https://github.com/soul1802/Pulse/releases/latest/download/SHA256SUMS.txt) · [Release notes](https://github.com/soul1802/Pulse/releases/latest)
+
+</div>
 
 Pulse is a portable Windows x64 dashboard built in Rust with egui. It puts changing hardware readings next to the processes and services behind them. The interface is in Russian.
 
