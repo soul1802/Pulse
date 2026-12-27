@@ -1,0 +1,17 @@
+/target/
+/dist/
+/work/
+/Pulse.exe
+/favorites.txt
+/.idea/
+/.vscode/
+*.log
+*.pdb
+*.dmp
+*.tmp
+.env
+.env.*
+*.pem
+*.key
+Thumbs.db
+Desktop.ini

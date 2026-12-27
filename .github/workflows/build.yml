@@ -1,0 +1,76 @@
+name: Build and release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Windows x64 • Rust
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare stable Rust and MSVC
+        shell: pwsh
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-msvc --profile minimal --component rustfmt,clippy --no-self-update
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustup default stable-x86_64-pc-windows-msvc
+          rustc -Vv
+          cargo -V
+      - name: Format, lint, test, build and run the packaged self-test
+        shell: pwsh
+        run: ./build.ps1
+      - name: Validate release version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $meta = cargo metadata --format-version 1 --no-deps --locked | ConvertFrom-Json
+          if ($env:GITHUB_REF_NAME -ne "v$($meta.packages[0].version)") { throw 'Tag and Cargo version differ.' }
+      - name: Upload executable and SHA-256
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pulse-win-x64
+          if-no-files-found: error
+          path: |
+            dist/Pulse.exe
+            dist/SHA256SUMS.txt
+
+  release:
+    name: Publish verified binaries
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+    timeout-minutes: 8
+    needs: verify
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Pulse-win-x64
+          path: dist
+      - name: Check SHA-256 and publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $actual = (Get-FileHash dist/Pulse.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ((Get-Content dist/SHA256SUMS.txt -Raw).Trim() -cne "$actual  Pulse.exe") { throw 'Checksum mismatch.' }
+          $tag = $env:GITHUB_REF_NAME
+          $notes = @'
+          **Pulse** is a portable Windows x64 system monitor built with Rust. Run Pulse.exe to see live graphs, hardware sensors, process groups and service status. The interface is in Russian. Optional MSI Afterburner and NVIDIA sensors depend on your hardware.
+
+          **Pulse** — портативный монитор Windows x64 на Rust. Запустите Pulse.exe для просмотра графиков, датчиков, процессов и служб. Для части показаний нужен MSI Afterburner. Команды для служб требуют подтверждения.
+
+          [English guide](https://github.com/soul1802/Pulse/blob/main/README.md) · [Инструкция](https://github.com/soul1802/Pulse/blob/main/README.ru.md)
+          '@
+          gh release create $tag dist/Pulse.exe dist/SHA256SUMS.txt --repo $env:GITHUB_REPOSITORY --verify-tag --title "Pulse $tag" --notes $notes
